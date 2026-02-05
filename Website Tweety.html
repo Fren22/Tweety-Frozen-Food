@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tweety Frozen Food</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #fff8fb;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(90deg, #ff4da6, #ff66cc);
+      padding: 8px 10%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo img {
+      height: 90px;
+    }
+
+    .logo h1 {
+      color: white;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+  
+    .banner {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  overflow: hidden;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.banner-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 2;
+}
+
+.banner h2 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
+
+.banner p {
+  font-size: 18px;
+}
+
+    section {
+      padding: 60px 10%;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #ff3399;
+      font-size: 32px;
+    }
+
+    /* TENTANG */
+    .about {
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    /* ===== PRODUK SLIDER MODERN ===== */
+.product-slider {
+  position: relative;
+  margin-top: 20px;
+}
+
+.product-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 20px 10px;
+  cursor: grab;
+}
+
+.product-container:active {
+  cursor: grabbing;
+}
+
+.product-container::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card {
+  min-width: 220px;
+  max-width: 220px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  padding: 15px;
+  text-align: center;
+  transition: 0.3s;
+  flex-shrink: 0;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.product-card h4 {
+  font-size: 16px;
+  color: #ff3399;
+  margin-bottom: 6px;
+}
+
+.product-card p {
+  font-size: 13px;
+  color: #777;
+}
+
+/* Tombol Navigasi */
+.slider-btn {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: #ff3399;
+  color: white;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  z-index: 2;
+  transition: 0.3s;
+}
+
+.slider-btn:hover {
+  background: #e60073;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev { left: -15px; }
+.next { right: -15px; }
+
+@media(max-width:768px){
+  .product-card {
+    min-width: 170px;
+    max-width: 170px;
+  }
+}
+
+   /* ===== TOKO ONLINE ===== */
+.online-container {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+}
+.online-box {
+  width:200px;
+  padding:22px;
+  border-radius:18px;
+  text-align:center;
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+  transition:0.3s;
+  box-shadow:0 6px 14px rgba(0,0,0,0.1);
+}
+.online-box:hover {transform:translateY(-6px);}
+.online-box img {width:50px; margin-bottom:10px;}
+.shopee {background:#ff5722;}
+.instagram {background:linear-gradient(45deg,#feda75,#d62976,#962fbf);}
+.tiktok {background:#000;}
+
+
+    @media(max-width:768px){
+      .banner h2 { font-size: 28px; }
+      .logo h1 { font-size: 22px; }
+    }
+
+    /* ===== FOOTER ===== */
+footer {
+  background:#ff4fa3;
+  color:white;
+  text-align:center;
+  padding:18px;
+  margin-top:40px;
+}
+
+/* ===== TENTANG KAMI ===== */
+.about-section {
+  background: linear-gradient(180deg, #fff0f6, #ffffff);
+  padding: 70px 10%;
+}
+
+.about-section h2 {
+  text-align: center;
+  color: #ff3399;
+  font-size: 34px;
+  margin-bottom: 35px;
+}
+
+.about-box {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 35px 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  line-height: 1.9;
+  font-size: 16px;
+  color: #444;
+}
+
+.about-box p {
+  margin-bottom: 18px;
+}
+
+.about-box p:last-child {
+  margin-bottom: 0;
+}
+
+@media(max-width:768px){
+  .about-box {
+    padding: 25px;
+    font-size: 15px;
+  }
+}
+
+/* ===== TENTANG KAMI PREMIUM ===== */
+.about-section {
+  background: linear-gradient(180deg, #fff0f6, #ffffff);
+  padding: 80px 10%;
+}
+
+.about-title {
+  text-align: center;
+  font-size: 36px;
+  color: #ff3399;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.about-title::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: #ff3399;
+  display: block;
+  margin: 12px auto 0;
+  border-radius: 5px;
+}
+
+.about-box {
+  max-width: 900px;
+  margin: auto;
+  background: #ffffff;
+  padding: 40px 45px;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  line-height: 1.9;
+  font-size: 16.5px;
+  color: #444;
+  text-align: justify;
+}
+
+.about-box p {
+  margin-bottom: 20px;
+}
+
+.highlight {
+  color: #ff3399;
+  font-weight: 600;
+}
+
+.about-quote {
+  margin-top: 25px;
+  padding: 18px 22px;
+  background: #fff0f6;
+  border-left: 5px solid #ff3399;
+  border-radius: 12px;
+  font-size: 16px;
+  font-style: italic;
+  color: #555;
+}
+
+@media(max-width:768px){
+  .about-box {
+    padding: 25px;
+    font-size: 15px;
+  }
+
+  .about-title {
+    font-size: 28px;
+  }
+}
+
+.shopee {
+  background: #ee4d2d; /* Warna oranye Shopee asli */
+}
+
+.shopee-icon {
+  width: 48px;
+  background: white;
+  padding: 6px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo.JPG" alt="Logo Tweety Frozen Food">
+    <h1>Tweety Frozen Food</h1>
+  </div>
+  <nav>
+    <a href="#about">Tentang</a>
+    <a href="#products">Produk</a>
+    <a href="#contact">Kontak</a>
+  </nav>
+</header>
+
+<div class="banner">
+  <img src="Benner.JPEG">
+  <div class="banner-overlay"></div>
+  <div class="banner-content">
+  </div>
+</div>
+
+<section id="about" class="about-section">
+  <h2 class="about-title">Tentang Kami</h2>
+
+  <div class="about-box">
+    <p>
+      <strong>Tweety Frozen Food</strong> hadir di Malang buat kamu yang pengen makanan <span class="highlight">enak, praktis, dan tetap berkualitas</span> tanpa ribet. Kami menyediakan berbagai pilihan frozen food homemade mulai dari bakso, nugget, tempura, sosis, kebab, pempek, dan masih banyak lagi yang siap jadi stok andalan di rumah.
+    </p>
+
+    <p>
+      Semua produk kami dipilih dari bahan yang baik dengan rasa yang sudah disesuaikan dengan lidah keluarga Indonesia. Cocok buat camilan, lauk cepat saji, bekal anak, sampai buat jualan lagi juga bisa banget.
+    </p>
+
+    <p>
+      Kami melayani pembelian <span class="highlight">ecer maupun grosir</span>, jadi mau beli sedikit atau banyak tetap bisa. Tweety Frozen Food siap jadi solusi makanan praktis buat warga Malang dan sekitarnya.
+    </p>
+
+    <div class="about-quote">
+      Karena buat kami, <strong>makanan enak itu nggak harus mahal dan nggak harus ribet</strong> ❤️
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <h2>Produk Kami</h2>
+  <div class="product-slider">
+    <button class="slider-btn prev" onclick="scrollLeft()">❮</button>
+
+    <div class="product-container" id="productContainer">
+
+      <!-- DUPLIKASI CARD INI UNTUK TAMBAH PRODUK -->
+      <div class="product-card">
+        <img src="Gambar1.png" alt="Sosis">
+        <h4>Aneka Sosis</h4>
+        <p>Frozen Food</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar2.png" alt="Nugget">
+        <h4>Nugget Ayam</h4>
+        <p>Best Seller</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar13.png" alt="Nugget">
+        <h4>Nugget Crispy</h4>
+        <p>Best Seller</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar3.png" alt="Tempura">
+        <h4>Tempura</h4>
+        <p>Siap Goreng</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar6.png" alt="Tempura">
+        <h4>Tempura</h4>
+        <p>Siap Goreng</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar4.png" alt="Kebab">
+        <h4>Kebab Frozen</h4>
+        <p>Praktis & Lezat</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar5.png" alt="Dimsum">
+        <h4>Dimsum Siomay</h4>
+        <p>Dimsum Siomay Premium</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar7.png" alt="Dimsum">
+        <h4>Burger</h4>
+        <p>Paket Burger Ayam</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar8.png" alt="Dimsum">
+        <h4>Burger</h4>
+        <p>Paket Burger Sapi</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar9.png" alt="Dimsum">
+        <h4>Donat</h4>
+        <p>Donat Kentang</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar10.png" alt="Dimsum">
+        <h4>Kwetiaw</h4>
+        <p>Kwetiaw Basah Mentah</p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar11.png" alt="Dimsum">
+        <h4>Tahu Crispy</h4>
+        <p>Tahu Crispy Ayam Suwir/p>
+      </div>
+
+      <div class="product-card">
+        <img src="Gambar12.png" alt="Dimsum">
+        <h4>Lumpia</h4>
+        <p>Lumpia Bihun Wortel</p>
+      </div>
+
+    </div>
+
+    <button class="slider-btn next" onclick="scrollRight()">❯</button>
+  </div>
+</section>
+
+<!-- ===== TOKO ONLINE ===== -->
+<section id="online">
+  <h2 class="section-title">Toko Online Kami</h2>
+  <div class="online-container">
+
+    <a href="https://shopee.co.id/universal-link/now-food/shop/20084549?deep_and_deferred=1&shareChannel=copy_link" target="_blank" class="online-box shopee">
+  <img src="Shoope.jpg" alt="Shopee Logo" class="shopee-icon">
+  Shopee Food
+</a>
+
+    <a href="https://www.instagram.com/tweetyfrozenfood" target="_blank" class="online-box instagram">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram Logo">
+      Instagram
+    </a>
+
+    <a href="https://www.tiktok.com/@tweetyfrozenfood" target="_blank" class="online-box tiktok">
+      <img src="https://cdn-icons-png.flaticon.com/512/3046/3046126.png" alt="TikTok Logo">
+      TikTok
+    </a>
+
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">Kontak Kami</h2>
+  <p style="text-align:center;">Hubungi kami langsung via WhatsApp untuk pemesanan</p>
+  <div style="text-align:center; margin-top:15px;">
+    <a href="https://wa.me/62895612473147" style="background:#25D366; color:white; padding:12px 25px; border-radius:30px; text-decoration:none;">Chat WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Tweety Frozen Food - All Rights Reserved
+</footer>
+
+<script>
+const container = document.getElementById('productContainer');
+
+function scrollLeft() {
+  container.scrollBy({ left: -300, behavior: 'smooth' });
+}
+
+function scrollRight() {
+  container.scrollBy({ left: 300, behavior: 'smooth' });
+}
+
+/* DRAG SCROLL (MOUSE) */
+let isDown = false;
+let startX;
+let scrollLeftPos;
+
+container.addEventListener('mousedown', (e) => {
+  isDown = true;
+  container.classList.add('active');
+  startX = e.pageX - container.offsetLeft;
+  scrollLeftPos = container.scrollLeft;
+});
+
+container.addEventListener('mouseleave', () => {
+  isDown = false;
+});
+
+container.addEventListener('mouseup', () => {
+  isDown = false;
+});
+
+container.addEventListener('mousemove', (e) => {
+  if(!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - container.offsetLeft;
+  const walk = (x - startX) * 2;
+  container.scrollLeft = scrollLeftPos - walk;
+});
+</script>
+
+</body>
+</html>
